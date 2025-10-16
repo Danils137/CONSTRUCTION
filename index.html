@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CenasOcta.lv — Coming Soon</title>
+  <meta name="description" content="CenasOcta.lv — auto insurance comparison. Coming soon." />
+
+  <!-- Simple, clean styles -->
+  <style>
+    :root{
+      --bg1: #0f1724; /* dark navy */
+      --bg2: #04293a; /* teal-dark */
+      --accent: #05c46b; /* green */
+      --muted: #9aa6b2;
+      --glass: rgba(255,255,255,0.04);
+      --card: rgba(255,255,255,0.03);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius: 14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    html,body{height:100%}
+    body{
+      margin:0;
+      min-height:100%;
+      background: linear-gradient(180deg,var(--bg1) 0%, var(--bg2) 100%);
+      color: #E6EEF3;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:1100px;
+      border-radius:20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: 0 10px 40px rgba(2,6,23,0.6);
+      padding:36px;
+      box-sizing:border-box;
+      position:relative;
+      overflow:hidden;
+    }
+
+    header.top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:12px;
+      background: linear-gradient(135deg,#0ea5a2,#60a5fa);
+      display:flex;align-items:center;justify-content:center;
+      box-shadow: 0 6px 20px rgba(6,10,16,0.6), inset 0 -6px 18px rgba(255,255,255,0.02);
+      flex-shrink:0;
+    }
+    .logo svg{width:34px;height:34px;filter: drop-shadow(0 2px 6px rgba(2,6,23,0.5));}
+
+    .brand h1{font-size:18px;margin:0;letter-spacing:0.2px}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    .right{
+      text-align:right;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    .content{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:center;
+    }
+    @media (max-width:900px){
+      .content{grid-template-columns:1fr; padding-top:8px}
+    }
+
+    /* left column */
+    .left{
+      padding:20px;
+    }
+    h2.title{
+      font-size:36px;
+      margin:0 0 8px 0;
+      line-height:1.02;
+    }
+    p.lead{
+      color:var(--muted);
+      margin:0 0 22px 0;
+      font-size:15px;
+      max-width:66ch;
+    }
+
+    .features{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:16px;
+    }
+    .chip{
+      background:var(--card);
+      padding:10px 14px;
+      border-radius:12px;
+      font-size:13px;
+      color: #d7eef3;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      box-shadow: 0 2px 10px rgba(2,6,23,0.35);
+    }
+    .chip .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 2px 6px rgba(5,196,107,0.14)}
+
+    /* progress / animation card */
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+      border-radius:14px;
+      padding:18px;
+      box-shadow: inset 0 1px rgba(255,255,255,0.02);
+    }
+
+    /* animated road + car */
+    .scene{
+      position:relative;
+      width:100%;
+      height:180px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-bottom:14px;
+      overflow:visible;
+    }
+
+    .road{
+      position:absolute;
+      left:0;right:0;bottom:28px;
+      height:60px;
+      background: linear-gradient(180deg,#0c1b26, #04202a);
+      border-radius:12px;
+      box-shadow: 0 8px 20px rgba(2,6,23,0.7);
+      display:flex;align-items:center;justify-content:center;
+      padding:0 20px;
+    }
+    .lane{
+      height:4px;width:60%;background:linear-gradient(90deg, rgba(255,255,255,0.14), rgba(255,255,255,0.06));
+      border-radius:6px;opacity:0.9;
+      position:relative;
+      overflow:hidden;
+    }
+    .lane:before{
+      content:'';position:absolute;left:0;top:0;bottom:0;
+      width:40%;background:linear-gradient(90deg, rgba(255,255,255,0.25), rgba(255,255,255,0.02));
+      transform:translateX(-110%);
+      animation: sheen 1.6s linear infinite;
+    }
+    @keyframes sheen {to{transform:translateX(210%)}}
+
+    /* car */
+    .car{
+      position:absolute;
+      bottom:64px;
+      left:-120px;
+      width:120px;height:64px;
+      transform-origin:center;
+      animation: drive 6.6s linear infinite;
+      filter: drop-shadow(0 12px 30px rgba(2,6,23,0.6));
+    }
+    @keyframes drive{
+      0%{transform:translateX(-140%) rotate(-2deg)}
+      50%{transform:translateX(110%) rotate(1deg)}
+      100%{transform:translateX(240%) rotate(0deg)}
+    }
+
+    /* progress bar */
+    .progress-wrap{display:flex;flex-direction:column;gap:8px}
+    .progress-label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+    .progress{
+      height:12px;background:var(--glass);border-radius:10px;overflow:hidden;
+      box-shadow: inset 0 -6px 16px rgba(0,0,0,0.45);
+    }
+    .bar{
+      height:100%;width:0%;
+      background: linear-gradient(90deg, rgba(5,196,107,0.95), rgba(96,165,250,0.95));
+      border-radius:10px;
+      transition: width 1.2s cubic-bezier(.2,.9,.2,1);
+    }
+
+    /* right column - card box */
+    .right{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+    .panel{
+      background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:18px;
+      min-height:120px;
+    }
+    .panel h3{margin:0 0 8px 0}
+    .notify{
+      display:flex;gap:10px;align-items:center;
+      margin-top:8px;
+    }
+    .notify input{
+      flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);
+      background:transparent;color:inherit;outline:none;font-size:14px;
+      box-shadow: inset 0 1px rgba(255,255,255,0.02);
+    }
+    .btn{
+      padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#60a5fa);
+      color:#052017;border:none;font-weight:600;cursor:pointer;
+      box-shadow: 0 8px 20px rgba(5,196,107,0.12);
+    }
+    .muted{color:var(--muted);font-size:13px}
+
+    footer.foot{
+      display:flex;justify-content:space-between;align-items:center;margin-top:22px;color:var(--muted);
+      font-size:13px;
+    }
+    a.link{color:#bfeadf}
+    small.copy{opacity:0.7}
+
+    /* subtle floating shapes */
+    .bubble{
+      position:absolute;border-radius:50%;opacity:0.06;
+      background:linear-gradient(90deg,#60a5fa,#0ea5a2);
+      filter: blur(30px);
+    }
+    .bubble.b1{width:320px;height:320px;right:-60px;top:-70px;}
+    .bubble.b2{width:160px;height:160px;left:-40px;bottom:-40px;opacity:0.05}
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main" aria-labelledby="pageTitle">
+    <div class="bubble b1" aria-hidden="true"></div>
+    <div class="bubble b2" aria-hidden="true"></div>
+
+    <header class="top" role="banner">
+      <div class="brand" aria-hidden="false">
+        <div class="logo" title="CenasOcta.lv">
+          <!-- simple car icon -->
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+            <path d="M3 11c0-1.1.9-2 2-2h1l1-3h8l1.4 3H19c1.1 0 2 .9 2 2v4l-1 1h-1a1 1 0 01-1 1h-1a1 1 0 01-1-1H8a1 1 0 01-1 1H6a1 1 0 01-1-1H4l-1-1v-4z" fill="#052017"/>
+            <circle cx="7.5" cy="16.5" r="1.5" fill="#052017"/>
+            <circle cx="16.5" cy="16.5" r="1.5" fill="#052017"/>
+          </svg>
+        </div>
+        <div>
+          <h1 id="pageTitle">CenasOcta.lv</h1>
+          <p>Auto insurance — comparison & cashback</p>
+        </div>
+      </div>
+
+      <div class="right" aria-hidden="false">
+        <div>UNDER CONSTRUCTION</div>
+        <div class="muted">Launching soon — professional launch</div>
+      </div>
+    </header>
+
+    <div class="content" role="main">
+      <div class="left">
+        <h2 class="title">We're building something useful for Latvian drivers</h2>
+        <p class="lead">CenasOcta.lv is being redesigned to give you the best auto-insurance comparison, instant quotes, and cashback on every purchase. We'll be live very soon.</p>
+
+        <div class="card">
+          <div class="scene" aria-hidden="true">
+            <div class="car" role="img" aria-label="Driving car animation">
+              <!-- stylized car SVG -->
+              <svg viewBox="0 0 240 128" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+                <g transform="translate(0,0)">
+                  <rect x="6" y="36" rx="12" ry="12" width="220" height="56" fill="#60a5fa" />
+                  <rect x="24" y="18" rx="8" ry="8" width="152" height="48" fill="#0ea5a2"/>
+                  <rect x="170" y="44" width="40" height="34" rx="6" fill="#052017" />
+                  <circle cx="56" cy="100" r="12" fill="#052017"/>
+                  <circle cx="184" cy="100" r="12" fill="#052017"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="road" aria-hidden="true">
+              <div class="lane" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span class="muted">Site progress</span>
+              <span id="percent" aria-live="polite">0%</span>
+            </div>
+            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="bar" id="bar" style="width:0%"></div>
+            </div>
+            <div class="muted" style="margin-top:8px">We will notify you when CenasOcta.lv is ready.</div>
+          </div>
+        </div>
+
+        <div class="features" aria-hidden="false">
+          <div class="chip"><span class="dot"></span> Low fees for customers</div>
+          <div class="chip"><span class="dot"></span> Fast quotes in seconds</div>
+          <div class="chip"><span class="dot"></span> Cashback on every purchase</div>
+        </div>
+      </div>
+
+      <aside class="right">
+        <div class="panel">
+          <h3>Notify me when ready</h3>
+          <p class="muted">Enter email and we'll send a notification.</p>
+
+          <div class="notify" role="form" aria-label="Notify form">
+            <input id="email" type="email" placeholder="your@email.com" aria-label="Email address" />
+            <button id="notifyBtn" class="btn" type="button">Notify</button>
+          </div>
+
+          <p id="note" class="muted" style="margin-top:10px">Or contact: <a class="link" href="mailto:danils.dg@gmail.com">danils.dg@gmail.com</a></p>
+        </div>
+
+        <div class="panel">
+          <h3>Follow progress</h3>
+          <p class="muted">We will publish updates here:</p>
+          <p style="margin-top:8px">
+            <a class="link" href="#" onclick="return false">Twitter</a> ·
+            <a class="link" href="#" onclick="return false">LinkedIn</a>
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="foot" role="contentinfo">
+      <small class="copy">© <span id="year"></span> MIĶEĻBAUDAS SIA — CenasOcta.lv</small>
+      <small class="muted">Built with care • Privacy-first</small>
+    </footer>
+  </div>
+
+  <!-- Simple script: animate progress, save email to localStorage or mailto -->
+  <script>
+    (function(){
+      // progressive loader
+      const bar = document.getElementById('bar');
+      const pct = document.getElementById('percent');
+      let value = 0;
+      function step(){
+        // simulate progress to 78% then pause; realistic "coming soon" behaviour
+        if(value < 78){
+          value += Math.random() * 6; // random speed
+        } else if (value < 92){
+          value += Math.random() * 1.8;
+        } else {
+          value += Math.random() * 0.4;
+        }
+        value = Math.min(99.0, value);
+        bar.style.width = Math.round(value) + '%';
+        pct.textContent = Math.round(value) + '%';
+        if(value < 99){
+          setTimeout(step, 800);
+        } else {
+          // keep at 99% until real launch
+          bar.style.width = '99%';
+          pct.textContent = '99%';
+        }
+      }
+      step();
+
+      // notify: save to localStorage and open mailto as fallback
+      const emailEl = document.getElementById('email');
+      const btn = document.getElementById('notifyBtn');
+      const note = document.getElementById('note');
+
+      function showMessage(text, ok){
+        note.textContent = text;
+        note.style.color = ok ? 'lightgreen' : '#f6caca';
+        setTimeout(()=>{ note.textContent = 'Or contact: danils.dg@gmail.com'; note.style.color=''; }, 4500);
+      }
+
+      btn.addEventListener('click', ()=>{
+        const email = (emailEl.value || '').trim();
+        if(!email || !/^\S+@\S+\.\S+$/.test(email)){
+          showMessage('Please enter a valid email address', false);
+          emailEl.focus();
+          return;
+        }
+        // save locally (for demo) and open mail client so user receives confirmation
+        const list = JSON.parse(localStorage.getItem('cenas_notify')||'[]');
+        if(!list.includes(email)) list.push(email);
+        localStorage.setItem('cenas_notify', JSON.stringify(list));
+
+        // fallback: open mailto to send you the notification
+        const subject = encodeURIComponent('Notify me - CenasOcta.lv');
+        const body = encodeURIComponent('Please subscribe: ' + email + '\n\nSource: Coming Soon page');
+        window.location.href = `mailto:danils.dg@gmail.com?subject=${subject}&body=${body}`;
+
+        showMessage('Thanks — check your email. We will notify you.', true);
+        emailEl.value = '';
+      });
+
+      // show current year
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
